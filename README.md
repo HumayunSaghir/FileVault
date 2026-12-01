@@ -100,6 +100,22 @@ Then open [http://localhost:8000](http://localhost:8000).
 | GET    | `/download` | Download form                        |
 | POST   | `/download` | Look up an ID and download the file  |
 
+## Run with Docker
+
+The image is on Docker Hub: [humayunsaghir/filevault](https://hub.docker.com/r/humayunsaghir/filevault) (Intel/AMD and ARM).
+
+```bash
+docker compose up -d          # FileVault + its own MongoDB
+```
+
+Then open http://localhost:8000. Uploaded files and the database are kept in Docker volumes; `docker compose down -v` removes them.
+
+To run only the app against an existing database:
+
+```bash
+docker run -p 8000:8000 -e MONGO_URL="mongodb://<host>:27017/filevault" humayunsaghir/filevault
+```
+
 ## Project Structure
 
 ```

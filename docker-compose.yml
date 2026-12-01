@@ -1,0 +1,24 @@
+# Run FileVault with its own MongoDB:  docker compose up -d   ->  http://localhost:8000
+services:
+  app:
+    image: ${DOCKERHUB_USER:-humayunsaghir}/filevault:latest
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/filevault
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  mongo-data:
