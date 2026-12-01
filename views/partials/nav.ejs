@@ -1,0 +1,24 @@
+<header class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="/" class="logo" aria-label="FileVault home">
+            <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M3 7c0-1.1.9-2 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span>
+            FileVault
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="<%= active === 'home' ? 'active' : '' %>">Home</a></li>
+            <li><a href="/upload" class="<%= active === 'upload' ? 'active' : '' %>">Upload</a></li>
+            <li><a href="/download" class="<%= active === 'download' ? 'active' : '' %>">Download</a></li>
+        </ul>
+        <a href="/upload" class="btn btn-primary btn-sm nav-cta">Upload a file</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="i open" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <svg class="i close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+        <a href="/" class="<%= active === 'home' ? 'active' : '' %>">Home</a>
+        <a href="/upload" class="<%= active === 'upload' ? 'active' : '' %>">Upload</a>
+        <a href="/download" class="<%= active === 'download' ? 'active' : '' %>">Download</a>
+        <a href="/upload" class="btn btn-primary">Upload a file</a>
+    </nav>
+</header>
